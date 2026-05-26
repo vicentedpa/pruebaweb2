@@ -196,3 +196,23 @@ Programación Web
 (Ingresar institución)
 
 ---
+
+## Seguridad
+
+### API Key
+Para proteger las operaciones que modifican los datos del servidor, se ha implementado un middleware de autenticación. Los endpoints de escritura (POST, PUT y DELETE) requieren que se envíe el header `x-api-key` con el valor `eval-s12-2024`. Si la clave es incorrecta o se omite este header, la API bloqueará la petición y retornará un error `401 Unauthorized`.
+
+### HTTPS
+HTTPS (Hypertext Transfer Protocol Secure) es la versión segura del protocolo HTTP, la cual incorpora cifrado mediante TLS/SSL. Este cifrado protege los datos que viajan entre el cliente y el servidor, impidiendo que intermediarios maliciosos puedan interceptar, leer o modificar la información (ataques Man-in-the-Middle). El uso de HTTPS es estrictamente obligatorio en entornos de producción, especialmente cuando se transmiten credenciales, tokens o cualquier tipo de información sensible.
+
+---
+
+## Tabla de Endpoints
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| GET | `/tareas` | Público | Retorna la lista completa de tareas. |
+| GET | `/tareas?nombre={texto}` | Público | Filtra y retorna las tareas que coincidan con el texto ingresado. |
+| POST | `/tareas` | 🔒 Protegido | Crea una nueva tarea (Requiere API Key). |
+| PUT | `/tareas/:id` | 🔒 Protegido | Marca una tarea específica como completada (Requiere API Key). |
+| DELETE | `/tareas/:id` | 🔒 Protegido | Elimina una tarea específica según su ID (Requiere API Key). |
